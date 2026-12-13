@@ -5,8 +5,8 @@ LiquidCrystal_I2C lcd(0x27, 16, 2);
 
 const int pinLED    = 5;
 const int pinBuzzer = 4;
-const int pinTX_Voz = 7; // Envía voz al D3 del Uno
-const int pinRX_Voz = 6; // Escucha voz desde el D2 del Uno
+const int pinTX_Voz = 7; 
+const int pinRX_Voz = 6; 
 
 int notasB[] = { 165, 196, 220, 247, 262, 294, 330, 392, 440, 494, 587 };
 const int totalEscalaB = 11;
