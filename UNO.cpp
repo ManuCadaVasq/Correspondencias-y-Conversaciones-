@@ -5,18 +5,18 @@ LiquidCrystal_I2C lcd(0x27, 16, 2);
 
 const int pinLED    = 5;
 const int pinBuzzer = 6;
-const int pinTX_Voz = 2; // Envía voz al D6 del Nano
-const int pinRX_Voz = 3; // Escucha voz desde el D7 del Nano
+const int pinTX_Voz = 2; 
+const int pinRX_Voz = 3; 
 
 const int pinVCC  = 10;
 const int pinTrig = 11;
 const int pinEcho = 12;
 const int pinGND  = 13;
 
-// Distancias en cm:
-// > 45 cm: Lejos (charla normal)
-// 25 a 45 cm: Observados (ojos abiertos + susurro)
-// < 25 cm: Muy cerca (ojos cerrados + silencio)
+
+
+
+
 const int DIST_OJOS_ABIERTOS = 45;
 const int DIST_OJOS_CERRADOS = 25;
 
@@ -68,7 +68,7 @@ long leerDistanciaCm() {
   long duracion = pulseIn(pinEcho, HIGH, 20000);
   if (duracion == 0) return 999;
   long cm = duracion / 58;
-  if (cm <= 2) return 999; // Ignora ruido falso de 0-2 cm
+  if (cm <= 2) return 999; 
   return cm;
 }
 
@@ -112,11 +112,11 @@ void dibujarPuntosSuspensivos(long cm) {
 void mostrarEstadoQuieto(long cm) {
   lcd.setCursor(0, 0);
   if (cm < DIST_OJOS_CERRADOS) {
-    lcd.print("    [-]  [-]    "); // Ojos cerrados
+    lcd.print("    [-]  [-]    "); 
   } else if (cm <= DIST_OJOS_ABIERTOS) {
-    lcd.print("    (o)  (o)    "); // Ojos alerta
+    lcd.print("    (o)  (o)    "); 
   } else {
-    lcd.print("       .        "); // Punto reposo lejos
+    lcd.print("       .        "); 
   }
   lcd.setCursor(0, 1);
   lcd.print("                ");
@@ -153,7 +153,7 @@ void emitirFraseA() {
   digitalWrite(pinLED, HIGH);
 
   if (modoSusurro) {
-    // Susurro tímido con ojos abiertos
+    
     for (int i = 0; i < 2; i++) {
       if (leerDistanciaCm() < DIST_OJOS_CERRADOS) {
         estabaDormido = true;
@@ -164,7 +164,7 @@ void emitirFraseA() {
       delay(160);
     }
   } else {
-    // Conversación libre
+    
     int intencion = random(0, 4);
     int numSilabas = (intencion == 3) ? random(7, 11) : random(3, 7);
     int idx = (intencion == 1) ? random(0, 4) : ((intencion == 2) ? random(6, 11) : random(2, 8));
@@ -172,7 +172,7 @@ void emitirFraseA() {
     for (int i = 0; i < numSilabas; i++) {
       long dActual = leerDistanciaCm();
 
-      // Si alguien se acerca de golpe, cierra los ojos y se calla en seco
+      
       if (dActual < DIST_OJOS_CERRADOS) {
         estabaDormido = true;
         mostrarEstadoQuieto(dActual);
@@ -222,7 +222,7 @@ void loop() {
     delay(120);
   }
   else if (estabaDormido) {
-    // Apenas retrocedes, vuelve a abrir los ojos y retoma la charla
+    
     estabaDormido = false;
     emitirFraseA();
   }
